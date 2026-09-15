@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI-103 AI Cybersecurity Foundations — public framework overview: rationale, governing frameworks, core concepts, terminology, and competencies. No lesson content, activities, or assessments included.">
+<title>Framework for Teaching AI Cybersecurity Foundations</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --c-bg: #ffffff;
+    --c-surface: #f8f7f5;
+    --c-surface2: #f0ede8;
+    --c-border: #ddd8d0;
+    --c-text: #1a1714;
+    --c-text-mid: #4a4440;
+    --c-text-soft: #7a7370;
+    --c-accent: #7c1c1c;
+    --c-accent-light: #f5eded;
+    --c-accent-mid: #b85c5c;
+    --c-green: #1a5c3a;
+    --c-green-light: #eef7f2;
+    --c-blue: #1a3a5c;
+    --c-blue-light: #eef3f8;
+    --c-gold: #8a6a10;
+    --c-gold-light: #fdf7e8;
+    --font-serif: 'Fraunces', Georgia, serif;
+    --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --radius: 8px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --max-w: 960px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans); background: var(--c-bg); color: var(--c-text);
+    font-size: 16px; line-height: 1.7;
+  }
+  body.dark {
+    --c-bg: #17140f; --c-surface: #221e18; --c-surface2: #2b261e;
+    --c-border: #3a342b; --c-text: #f0ece4; --c-text-mid: #c9c1b4;
+    --c-text-soft: #948b7c; --c-accent: #e08a8a; --c-accent-light: #2b1f1f;
+    --c-green: #6fcf9a; --c-green-light: #16261e; --c-blue: #7fa9d6;
+    --c-blue-light: #182230; --c-gold: #e0bf6a; --c-gold-light: #2a2214;
+  }
+
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 0; padding: .5rem 1rem; background: var(--c-accent); color: #fff; z-index: 999; }
+
+  /* Hero */
+  .hero {
+    padding: 3.5rem 2rem 2.5rem;
+    max-width: var(--max-w); margin: 0 auto;
+    border-bottom: 3px solid var(--c-accent);
+  }
+  .hero-kicker {
+    font-size: .8rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--c-accent); font-weight: 600; margin-bottom: .8rem;
+  }
+  .hero h1 {
+    font-family: var(--font-serif); font-size: clamp(2rem,4vw,3rem);
+    font-weight: 700; line-height: 1.15; margin-bottom: .8rem;
+  }
+  .hero .subtitle {
+    font-family: var(--font-serif); font-style: italic; font-weight: 300;
+    font-size: 1.05rem; color: var(--c-text-mid); max-width: 700px; margin-bottom: 1.2rem;
+  }
+  .hero-meta { font-size: .85rem; color: var(--c-text-soft); margin-bottom: 1.2rem; }
+  .hero-meta strong { color: var(--c-text); }
+  .notice-banner {
+    background: var(--c-surface2); border: 1px solid var(--c-border); border-left: 4px solid var(--c-accent);
+    border-radius: var(--radius); padding: .8rem 1.1rem; font-size: .85rem; color: var(--c-text-mid); margin-top: 1rem;
+  }
+  .notice-banner strong { color: var(--c-text); }
+
+  /* Page nav */
+  .page-nav {
+    background: var(--c-surface); border-bottom: 1px solid var(--c-border);
+    padding: .6rem 2rem; display: flex; flex-wrap: wrap; gap: .3rem .5rem;
+    align-items: center; font-size: .82rem; position: sticky; top: 0; z-index: 40;
+  }
+  .page-nav a {
+    color: var(--c-text-mid); text-decoration: none; padding: .2rem .5rem;
+    border-radius: 4px; transition: background .15s;
+  }
+  .page-nav a:hover { background: var(--c-border); color: var(--c-accent); }
+  .page-nav .sep { color: var(--c-border); }
+  .mode-toggle {
+    margin-left: auto; background: var(--c-surface2); border: 1px solid var(--c-border);
+    border-radius: 999px; padding: .3rem .8rem; font-size: .78rem; font-weight: 600;
+    color: var(--c-text-mid); cursor: pointer; font-family: inherit;
+  }
+  .mode-toggle:hover { color: var(--c-accent); }
+
+  /* Stat bar */
+  .stat-bar {
+    display: flex; flex-wrap: wrap; gap: 0;
+    background: var(--c-text); border-radius: var(--radius);
+    overflow: hidden; margin: 1.5rem 0;
+  }
+  .stat-item { flex: 1; min-width: 100px; padding: 1.2rem 1rem; text-align: center; border-right: 1px solid rgba(255,255,255,.1); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: var(--font-serif); font-size: 2.2rem; font-weight: 700; color: #fff; line-height: 1; }
+  .stat-label { font-size: .72rem; color: rgba(255,255,255,.6); margin-top: .3rem; text-transform: uppercase; letter-spacing: .05em; }
+
+  main { max-width: var(--max-w); margin: 0 auto; padding: 0 2rem 3rem; }
+  section { padding: 3rem 0 2rem; border-bottom: 1px solid var(--c-border); }
+  section:last-child { border-bottom: none; }
+
+  h2 { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 700; color: var(--c-text); margin-bottom: .3rem; }
+  h2 .sec-kicker {
+    font-family: var(--font-sans); font-size: .75rem; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--c-accent); display: block; margin-bottom: .3rem;
+  }
+  h3 { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; margin: 1.5rem 0 .5rem; }
+  p { margin-bottom: 1rem; }
+  p:last-child { margin-bottom: 0; }
+
+  /* Framework grid */
+  .framework-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  .framework-card {
+    background: var(--c-surface); border: 1px solid var(--c-border);
+    border-radius: var(--radius); padding: 1.1rem 1.2rem; display: flex; flex-direction: column;
+  }
+  .framework-card .fw-icon { font-size: 1.6rem; margin-bottom: .4rem; }
+  .framework-card .fw-name { font-weight: 700; font-size: .95rem; margin-bottom: .3rem; }
+  .framework-card .fw-desc { font-size: .84rem; color: var(--c-text-mid); margin-bottom: .5rem; }
+  .fw-focus {
+    font-size: .76rem; color: var(--c-text-soft); background: var(--c-surface2);
+    border-radius: 6px; padding: .35rem .55rem; margin-top: auto;
+  }
+  .fw-focus strong { color: var(--c-text-mid); }
+
+  /* Accordion */
+  .acc-header { margin-bottom: 0; }
+  .acc-trigger {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    width: 100%; background: none; border: none; text-align: left; cursor: pointer;
+    font-family: inherit; padding: 0; margin-bottom: .3rem;
+  }
+  .acc-trigger:hover { opacity: .85; }
+  .acc-trigger-text { display: block; }
+  .acc-trigger-text .acc-title { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 700; color: var(--c-text); }
+  .acc-chevron { flex: none; font-size: 1.1rem; color: var(--c-accent); transition: transform .2s ease; margin-top: .2rem; }
+  .acc-trigger[aria-expanded="true"] .acc-chevron { transform: rotate(180deg); }
+  .acc-panel { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+  .acc-panel-inner { padding-top: .5rem; }
+  :focus-visible { outline: 3px solid var(--c-accent); outline-offset: 2px; }
+
+  /* Objectives / competencies */
+  .obj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .5rem; margin: 1rem 0; }
+  .obj-item {
+    display: flex; gap: .7rem; align-items: flex-start;
+    background: var(--c-surface); border-radius: var(--radius); padding: .65rem .9rem; font-size: .88rem;
+  }
+  .obj-num {
+    background: var(--c-accent); color: #fff; border-radius: 50%;
+    width: 1.5rem; height: 1.5rem; display: flex; align-items: center; justify-content: center;
+    font-size: .7rem; font-weight: 700; flex-shrink: 0; margin-top: .1rem;
+  }
+
+  /* Unit headers */
+  .unit-header {
+    background: var(--c-surface2); border: 1px solid var(--c-border);
+    border-radius: var(--radius); padding: .7rem 1.2rem; font-size: .82rem; font-weight: 600;
+    letter-spacing: .04em; text-transform: uppercase; color: var(--c-text-mid); margin: 2rem 0 .8rem;
+  }
+
+  /* Concept cards */
+  .concept-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  .concept-card {
+    background: var(--c-surface); border: 1px solid var(--c-border);
+    border-radius: var(--radius); padding: 1.1rem 1.2rem;
+  }
+  .concept-card .cc-name { font-weight: 700; font-size: .95rem; margin-bottom: .35rem; }
+  .concept-card .cc-desc { font-size: .84rem; color: var(--c-text-mid); }
+
+  /* Flip-card glossary */
+  .glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; margin: 1.5rem 0; perspective: 1000px; }
+  .flip-card { background: transparent; height: 150px; cursor: pointer; }
+  .flip-inner {
+    position: relative; width: 100%; height: 100%; text-align: left;
+    transition: transform .5s; transform-style: preserve-3d; border-radius: var(--radius);
+  }
+  .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-front, .flip-back {
+    position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+    border-radius: var(--radius); border: 1px solid var(--c-border); padding: 1rem 1.1rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .flip-front { background: var(--c-accent-light); }
+  .flip-front .term { font-weight: 700; font-size: 1rem; color: var(--c-accent); }
+  .flip-front .hint { font-size: .74rem; color: var(--c-text-soft); margin-top: .5rem; }
+  .flip-back { background: var(--c-surface); transform: rotateY(180deg); font-size: .82rem; color: var(--c-text-mid); overflow-y: auto; }
+  .flip-back strong { color: var(--c-text); display: block; margin-bottom: .3rem; font-size: .85rem; }
+
+  footer {
+    background: var(--c-surface); border-top: 1px solid var(--c-border);
+    padding: 1.5rem 2rem; font-size: .8rem; color: var(--c-text-soft); text-align: center;
+  }
+
+  @media (max-width: 640px) {
+    .obj-grid { grid-template-columns: 1fr; }
+    .page-nav { padding: .6rem 1rem; }
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to main content</a>
+
+<nav class="page-nav" aria-label="Page sections">
+  <a href="#overview">Overview</a><span class="sep">·</span>
+  <a href="#frameworks">Frameworks</a><span class="sep">·</span>
+  <a href="#concepts">Concepts</a><span class="sep">·</span>
+  <a href="#terms">Terminology</a><span class="sep">·</span>
+  <a href="#competencies">Competencies</a>
+  <button class="mode-toggle" id="modeToggle" aria-pressed="false">🌙 Dark Mode</button>
+</nav>
+
+<div style="max-width:var(--max-w);margin:0 auto;padding:0 2rem;">
+  <div class="hero">
+    <p class="hero-kicker">AI-103 · Framework Overview · Public Reference</p>
+    <h1>Framework for Teaching AI Cybersecurity Foundations</h1>
+    <p class="subtitle">What this course teaches, and why — the governing frameworks, core concepts, working vocabulary, and competencies students leave with, without the day-by-day lesson content.</p>
+    <p class="hero-meta">🎓 <strong>Moraine Valley Community College</strong> &nbsp;📘 <strong>AI-103 · 3 Credit Hours</strong> &nbsp;🔗 <strong>Aligned: NIST AI RMF · ISO/IEC 42001 · EU AI Act · OWASP · MITRE ATLAS · AAISM</strong></p>
+
+    <div class="stat-bar">
+      <div class="stat-item"><div class="stat-num">6</div><div class="stat-label">Frameworks</div></div>
+      <div class="stat-item"><div class="stat-num">20</div><div class="stat-label">Competencies</div></div>
+      <div class="stat-item"><div class="stat-num">18</div><div class="stat-label">Key Terms</div></div>
+      <div class="stat-item"><div class="stat-num">5</div><div class="stat-label">Concept Areas</div></div>
+    </div>
+
+    <div class="notice-banner">
+      <strong>Scope note.</strong> This page shares the instructional framework — rationale, standards alignment, vocabulary, and outcomes — so other educators, employers, and reviewers can see what the course covers and why. Lesson materials, labs, builders, scenarios, and assessments are proprietary to the course and are not reproduced here.
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <h2><span class="sec-kicker">🧭 Introduction &amp; Rationale</span>Why This Course Exists</h2>
+    <p>Traditional cybersecurity was built to protect deterministic systems: fixed logic, predictable inputs, and a clear line between trusted code and untrusted input. AI-enabled systems break that model. A large language model's "input" can be a paragraph of natural language that reasons its way past a filter; its "vulnerability" can be a statistical pattern baked into its training data rather than a line of exploitable code. Community colleges training the next generation of security practitioners need a course that treats AI governance and AI-specific threats as core curriculum, not an elective afterthought.</p>
+    <p>AI-103 exists to close that gap for working IT and security professionals and students who already understand traditional infosec (CIA triad, defense in depth, incident response) and now need the AI-specific extension of that knowledge: how to govern AI systems, how AI expands the organizational risk surface, how AI systems are attacked, and how to build a defensible, auditable AI security program.</p>
+    <p>The course is deliberately framework-first. Rather than teaching ad hoc "AI security tips," every unit is anchored to a recognized governance, regulatory, or threat-intelligence standard — so what students learn maps directly onto what employers, auditors, and regulators already expect.</p>
+  </section>
+
+  <!-- FRAMEWORKS -->
+  <section id="frameworks">
+    <h2 class="acc-header">
+      <button class="acc-trigger" aria-expanded="true" aria-controls="frameworks-panel" id="frameworks-trigger">
+        <span class="acc-trigger-text"><span class="sec-kicker">🗺 Governing Frameworks</span><span class="acc-title">The Framework Stack</span></span>
+        <span class="acc-chevron" aria-hidden="true">▾</span>
+      </button>
+    </h2>
+    <div class="acc-panel" id="frameworks-panel" role="region" aria-labelledby="frameworks-trigger" style="max-height:2000px;">
+      <div class="acc-panel-inner">
+        <p>Six frameworks form the backbone of the course. Each is introduced for what it is, what it requires, and where it fits relative to the others — governance frameworks are voluntary guidance, regulation is binding law, and threat frameworks are practitioner references for what actually goes wrong.</p>
+        <div class="framework-grid">
+          <div class="framework-card">
+            <div class="fw-icon">🛡️</div>
+            <div class="fw-name">NIST AI RMF 1.0</div>
+            <div class="fw-desc">The course's primary operating model: a voluntary U.S. risk-management framework organized around four functions — Govern, Map, Measure, and Manage.</div>
+            <div class="fw-focus"><strong>Role in course:</strong> structures how students think about AI risk end-to-end.</div>
+          </div>
+          <div class="framework-card">
+            <div class="fw-icon">🏛️</div>
+            <div class="fw-name">ISO/IEC 42001</div>
+            <div class="fw-desc">The certifiable AI Management System (AIMS) standard — the ISO 27001 analogue for AI — defining auditable organizational controls and processes.</div>
+            <div class="fw-focus"><strong>Role in course:</strong> shows what a formal, auditable AI governance program looks like.</div>
+          </div>
+          <div class="framework-card">
+            <div class="fw-icon">⚖️</div>
+            <div class="fw-name">EU AI Act</div>
+            <div class="fw-desc">Binding EU regulation with extraterritorial reach, imposing risk-tiered obligations on providers, deployers, and importers of AI systems.</div>
+            <div class="fw-focus"><strong>Role in course:</strong> the regulatory/legal compliance lens.</div>
+          </div>
+          <div class="framework-card">
+            <div class="fw-icon">🔓</div>
+            <div class="fw-name">OWASP Top 10 for LLM Applications</div>
+            <div class="fw-desc">The practitioner threat reference for LLM-integrated applications — prompt injection, insecure output handling, supply-chain risk, and related failure modes.</div>
+            <div class="fw-focus"><strong>Role in course:</strong> the applied "how AI gets attacked" reference.</div>
+          </div>
+          <div class="framework-card">
+            <div class="fw-icon">🗡️</div>
+            <div class="fw-name">MITRE ATLAS</div>
+            <div class="fw-desc">An ATT&amp;CK-style knowledge base cataloging real-world adversarial tactics and techniques used against machine learning systems.</div>
+            <div class="fw-focus"><strong>Role in course:</strong> ties classroom threat models to documented real-world incidents.</div>
+          </div>
+          <div class="framework-card">
+            <div class="fw-icon">🤖</div>
+            <div class="fw-name">AAISM (ISACA)</div>
+            <div class="fw-desc">ISACA's stackable AI security management credential for CISM/CISSP holders, spanning Governance, Risk, and Technologies &amp; Controls domains.</div>
+            <div class="fw-focus"><strong>Role in course:</strong> the professional-certification alignment target.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAJOR CONCEPTS -->
+  <section id="concepts">
+    <h2><span class="sec-kicker">💡 Major Concepts</span>What Students Learn to Reason About</h2>
+    <p>Rather than a list of topics, the course builds around five concept areas that recur across every framework above. Each is taught as a lens for analysis, not a checklist to memorize.</p>
+    <div class="unit-header">Unit A · Governance &amp; Risk Management</div>
+    <div class="concept-grid">
+      <div class="concept-card"><div class="cc-name">Why AI extends — not replaces — traditional infosec</div><div class="cc-desc">Where CIA-triad thinking still applies to AI systems, and where it runs out (nondeterminism, emergent behavior, training-data dependence).</div></div>
+      <div class="concept-card"><div class="cc-name">Risk-based governance</div><div class="cc-desc">Matching the intensity of oversight to the risk tier of the system, rather than applying one policy uniformly.</div></div>
+      <div class="concept-card"><div class="cc-name">Multi-category AI risk</div><div class="cc-desc">Model, data, operational, ethical, and third-party risk as distinct categories requiring distinct controls.</div></div>
+    </div>
+    <div class="unit-header">Unit B · Threat Landscape</div>
+    <div class="concept-grid">
+      <div class="concept-card"><div class="cc-name">AI as attack surface</div><div class="cc-desc">How prompts, training data, model weights, and outputs each create attack surface that didn't exist in traditional software.</div></div>
+      <div class="concept-card"><div class="cc-name">AI as a weapon</div><div class="cc-desc">How generative AI lowers the cost and raises the believability of social-engineering, fraud, and influence-operation attacks.</div></div>
+      <div class="concept-card"><div class="cc-name">Data &amp; model integrity threats</div><div class="cc-desc">Poisoning, backdoors, and drift as failure modes distinct from conventional data breaches.</div></div>
+    </div>
+    <div class="unit-header">Unit C · Defense, Response &amp; Program Design</div>
+    <div class="concept-grid">
+      <div class="concept-card"><div class="cc-name">Defense in depth for AI</div><div class="cc-desc">Layering controls across the data lifecycle, model lifecycle, and application layer.</div></div>
+      <div class="concept-card"><div class="cc-name">AI incident response</div><div class="cc-desc">Adapting existing IR lifecycles to AI-specific incident types that don't fit conventional playbooks.</div></div>
+      <div class="concept-card"><div class="cc-name">Shared responsibility &amp; supply chain</div><div class="cc-desc">Allocating security duties across organization, AI vendor, and deployment model (IaaS/PaaS/SaaS).</div></div>
+    </div>
+  </section>
+
+  <!-- TERMINOLOGY -->
+  <section id="terms">
+    <h2><span class="sec-kicker">📖 Terminology</span>Working Vocabulary</h2>
+    <p>Students must be able to define and correctly apply these terms across contexts — not just recite them. Click a card to flip it.</p>
+    <div class="glossary-grid" id="glossary"></div>
+  </section>
+
+  <!-- COMPETENCIES -->
+  <section id="competencies">
+    <h2 class="acc-header">
+      <button class="acc-trigger" aria-expanded="true" aria-controls="competencies-panel" id="competencies-trigger">
+        <span class="acc-trigger-text"><span class="sec-kicker">🎯 Competencies</span><span class="acc-title">20 Course-Level Competencies</span></span>
+        <span class="acc-chevron" aria-hidden="true">▾</span>
+      </button>
+    </h2>
+    <div class="acc-panel" id="competencies-panel" role="region" aria-labelledby="competencies-trigger" style="max-height:2000px;">
+      <div class="acc-panel-inner">
+        <p>These are the outcomes the course is built to produce, independent of how any single lesson gets there.</p>
+        <div class="obj-grid" id="competencyGrid"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p style="margin-bottom:.6rem;">Framework for Teaching AI Cybersecurity Foundations (AI-103) &middot; Moraine Valley Community College &middot; For instructional-design and articulation review purposes.</p>
+  <div style="max-width:520px;margin:0 auto;padding-top:.9rem;border-top:1px solid var(--c-border);font-size:.78rem;line-height:1.6;">
+    <p style="font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.72rem;color:var(--c-text-mid);margin-bottom:.4rem;">NSF ATE Award #2500821</p>
+    <p style="margin-bottom:.5rem;">AI Interdisciplinary Learning Communities (ILCs)</p>
+    <p style="margin-bottom:.15rem;"><strong>Institution:</strong> Moraine Valley Community College</p>
+    <p style="margin-bottom:.15rem;"><strong>Principal Investigator:</strong> John L. Sands &nbsp;·&nbsp; <strong>Co-Principal Investigator:</strong> Jiri Jirik</p>
+    <p style="margin-bottom:.15rem;"><strong>Project External Evaluator:</strong> Michael Qaissaunee</p>
+    <p style="margin-bottom:.15rem;"><strong>Project Period:</strong> 10/01/2025–09/30/2028</p>
+    <p style="margin-bottom:0;"><strong>Program:</strong> Advanced Technological Education (ATE), Professional Development for Educators</p>
+  </div>
+</footer>
+
+<script>
+  // Dark / light mode toggle with persistence
+  const modeToggle = document.getElementById('modeToggle');
+  const applyMode = (dark) => {
+    document.body.classList.toggle('dark', dark);
+    modeToggle.textContent = dark ? '☀️ Light Mode' : '🌙 Dark Mode';
+    modeToggle.setAttribute('aria-pressed', String(dark));
+  };
+  let savedMode = null;
+  try { savedMode = localStorage.getItem('aicyber-fw-overview-theme'); } catch (e) {}
+  applyMode(savedMode === 'dark');
+  modeToggle.addEventListener('click', () => {
+    const nowDark = !document.body.classList.contains('dark');
+    applyMode(nowDark);
+    try { localStorage.setItem('aicyber-fw-overview-theme', nowDark ? 'dark' : 'light'); } catch (e) {}
+  });
+
+  // Accordion behavior
+  document.querySelectorAll('.acc-trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const panel = document.getElementById(trigger.getAttribute('aria-controls'));
+      const expanded = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', String(!expanded));
+      panel.style.maxHeight = expanded ? '0px' : '2000px';
+    });
+  });
+
+  // Glossary terms — definitions only, no course activities or answer keys
+  const glossaryTerms = [
+    { term: 'AI Risk Management Framework (RMF)', def: 'A structured, repeatable process for identifying, assessing, and mitigating risk across an AI system\'s lifecycle.' },
+    { term: 'Govern / Map / Measure / Manage', def: 'The four functional pillars used to organize AI governance activity from policy down to operational control.' },
+    { term: 'AI Management System (AIMS)', def: 'An organization-wide, auditable system of policies and controls for responsibly developing, deploying, and maintaining AI.' },
+    { term: 'Risk Tiering', def: 'Classifying an AI system by potential impact (e.g., minimal, limited, high, unacceptable) to scale oversight accordingly.' },
+    { term: 'Provider / Deployer / Importer', def: 'Regulatory roles describing who built an AI system, who puts it into use, and who brings it into a given market.' },
+    { term: 'Prompt Injection', def: 'An attack technique where crafted input manipulates a model into ignoring its intended instructions or constraints.' },
+    { term: 'Data Poisoning', def: 'Deliberately corrupting training or fine-tuning data to bias, backdoor, or degrade a model\'s behavior.' },
+    { term: 'Model Drift', def: 'Gradual degradation in model performance or behavior as real-world data diverges from training conditions.' },
+    { term: 'Shadow AI', def: 'Unsanctioned use of AI tools within an organization, outside visibility of governance or security teams.' },
+    { term: 'AI Bill of Materials (AIBOM)', def: 'An inventory of the components, data sources, and dependencies that make up an AI system, used for provenance and audit.' },
+    { term: 'Model Card', def: 'A structured document describing a model\'s intended use, limitations, training data, and evaluation results.' },
+    { term: 'Adversarial Threat Landscape', def: 'The catalog of documented tactics, techniques, and procedures used to attack machine learning systems in practice.' },
+    { term: 'Defense in Depth (AI context)', def: 'Layering complementary controls across data, model, application, and monitoring layers rather than relying on one safeguard.' },
+    { term: 'Shared Responsibility Model', def: 'A framework dividing security obligations between an organization and its AI service or infrastructure provider.' },
+    { term: 'AI Incident Response', def: 'The adapted lifecycle for detecting, containing, and recovering from AI-specific incidents distinct from conventional breaches.' },
+    { term: 'Red Teaming (AI)', def: 'Structured adversarial testing of an AI system to surface weaknesses before adversaries do.' },
+    { term: 'Acceptable Use Policy (AI)', def: 'An organizational policy defining permitted, restricted, and prohibited uses of AI tools by staff.' },
+    { term: 'Trustworthy AI Characteristics', def: 'The set of qualities — such as validity, safety, security, and accountability — used to evaluate whether an AI system merits trust.' }
+  ];
+  const glossaryGrid = document.getElementById('glossary');
+  glossaryTerms.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'flip-card';
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', 'Flip card: ' + item.term);
+    card.innerHTML = `
+      <div class="flip-inner">
+        <div class="flip-front"><div class="term">${item.term}</div><div class="hint">Click to reveal definition</div></div>
+        <div class="flip-back"><strong>${item.term}</strong>${item.def}</div>
+      </div>`;
+    const flip = () => card.classList.toggle('flipped');
+    card.addEventListener('click', flip);
+    card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+    glossaryGrid.appendChild(card);
+  });
+
+  // Competencies — framework-level outcomes only, no lesson-specific artifacts
+  const competencies = [
+    'Explain why traditional cybersecurity principles alone are insufficient for AI-enabled enterprises.',
+    'Identify the major AI governance frameworks and how they interrelate.',
+    'Apply a four-function risk management model (Govern, Map, Measure, Manage) to AI deployment.',
+    'Classify AI systems by regulatory risk tier and identify the obligations each tier carries.',
+    'Differentiate categories of AI risk: model, data, operational, ethical, and third-party.',
+    'Recognize shadow AI patterns and describe appropriate governance responses.',
+    'Conduct a vendor and supply-chain risk assessment for an AI-enabled solution.',
+    'Distinguish provider, deployer, and importer responsibilities under AI regulation.',
+    'Develop an enterprise AI acceptable use policy that would hold up under audit.',
+    'Describe the AI threat landscape and how it differs from traditional cyber threats.',
+    'Identify and explain each major category of LLM application security risk.',
+    'Match real-world attack scenarios to the correct threat category.',
+    'Design a defense-in-depth architecture appropriate to an AI-enabled application.',
+    'Apply controls across the AI data lifecycle, including provenance and documentation practices.',
+    'Plan an AI red-team exercise appropriate to a system\'s assessed risk.',
+    'Adapt a standard incident-response lifecycle to AI-specific incident types.',
+    'Execute a tabletop exercise addressing an AI-enabled incident scenario.',
+    'Document AI incident lessons learned in a way that strengthens governance.',
+    'Apply a shared-responsibility model to allocate duties between an organization and its AI providers.',
+    'Design an AI evaluation plan with metrics and thresholds to support a deploy / no-go decision.'
+  ];
+  const competencyGrid = document.getElementById('competencyGrid');
+  competencies.forEach((text, i) => {
+    const item = document.createElement('div');
+    item.className = 'obj-item';
+    item.innerHTML = `<span class="obj-num">${i + 1}</span>${text}`;
+    competencyGrid.appendChild(item);
+  });
+</script>
+</body>
+</html>
